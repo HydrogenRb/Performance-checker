@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TraceDeck · ASIC 信号调试台</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:,">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 36" width="34" height="34"><rect width="36" height="36" rx="10" fill="#51e1c1"/><path d="M5 21H11V10H18V26H25V15H31" fill="none" stroke="#0b2024" stroke-width="3.2" stroke-linejoin="round"/></svg>TraceDeck</div>
+  <span class="divider"></span>
+  <button id="project" title="工作台菜单"><span id="projectName"></span><i data-icon="down"></i></button>
+  <div class="grow"></div>
+  <button id="help" title="使用帮助" data-icon="help"></button>
+  <span class="divider"></span>
+  <button id="open" data-icon="folder">打开配置</button>
+  <button id="save" data-icon="save">保存配置</button>
+  <button id="load" data-icon="upload" class="primary">导入 VCD</button>
+</header>
+<main>
+  <aside>
+    <section class="heading"><strong>信号浏览器</strong><span class="grow"></span><button id="fold" title="折叠全部" data-icon="fold"></button></section>
+    <div class="source"><i data-icon="file"></i><span id="filename"></span><span class="grow"></span><small id="count"></small></div>
+    <label class="search"><i data-icon="search"></i><input id="search" placeholder="搜索信号或层级" type="search" aria-label="搜索信号或层级"></label>
+    <div id="tree"></div>
+  </aside>
+  <article>
+    <nav class="bar">
+      <button id="sidebar" title="信号浏览器" data-icon="panel"></button>
+      <span class="divider"></span>
+      <button id="pointer" class="active" data-icon="pointer" title="选择 (V)"></button>
+      <button id="hand" data-icon="hand" title="平移 (H / 按住空格)"></button>
+      <span class="divider"></span>
+      <button id="image" data-icon="image">添加图片</button>
+      <button id="add" data-icon="plusBox">追踪窗口</button>
+      <span class="divider"></span>
+      <button id="undo" title="撤销" data-icon="undo"></button>
+      <button id="redo" title="重做" data-icon="redo"></button>
+      <span class="grow"></span>
+      <button id="minus" title="缩小" data-icon="minus"></button>
+      <button id="zoom" title="原始比例"></button>
+      <button id="plus" title="放大" data-icon="plus"></button>
+      <button id="fit" title="适应画布 (F)" data-icon="fit"></button>
+    </nav>
+    <div id="viewport" tabindex="0">
+      <div id="world"></div>
+      <div id="blank" hidden>添加图片或从左侧拖入信号</div>
+      <div id="actions" hidden></div>
+    </div>
+  </article>
+</main>
+<footer>
+  <div id="split" title="拖动调整波形区高度"></div>
+  <div class="bar transport">
+    <div class="waveTitle"><i data-icon="wave"></i><strong>全局时间轴</strong><span id="trackCount"></span></div>
+    <button id="start" data-icon="start" title="回到起点"></button>
+    <button id="prev" data-icon="prev" title="上一个变化 (←)"></button>
+    <button id="play" class="primary" data-icon="play" title="播放 / 暂停 (空格)"></button>
+    <button id="next" data-icon="next" title="下一个变化 (→)"></button>
+    <select id="speed" aria-label="播放速度"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option></select>
+    <span class="divider"></span>
+    <label class="time"><input id="time" inputmode="numeric" aria-label="当前时间"><span id="unit"></span></label><span id="duration"></span>
+    <div class="grow"></div>
+    <button id="zoomOut" title="缩小时间轴" data-icon="zoomOut"></button>
+    <button id="zoomIn" title="放大时间轴" data-icon="zoomIn"></button>
+    <button id="resetWave" title="显示全部时间" data-icon="fit"></button>
+    <span class="divider"></span>
+    <button id="collapse" data-icon="down" title="收起或展开时间轴"></button>
+  </div>
+  <div class="axis"><div class="legend">信号名称<span class="grow"></span>当前值</div><div id="ruler"></div></div>
+  <div id="tracks"></div>
+</footer>
+<dialog id="dialog"><div class="heading"><strong id="dialogTitle"></strong><span class="grow"></span><button id="close" data-icon="close" title="关闭"></button></div><div id="content"></div></dialog>
+<div id="toast" hidden role="status"></div>
+<input type="file" hidden id="vcdFile" accept=".vcd">
+<input type="file" hidden id="configFile" accept=".json,.tracedeck">
+<input type="file" hidden id="imgFile" multiple accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif">
+</body>
+</html>
